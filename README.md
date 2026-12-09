@@ -105,10 +105,10 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Sản phẩm AI: <!-- Điền: một câu, sản phẩm làm gì, cho ai -->
+- Họ và tên: Lê Tuấn Đạt
+- Mã học viên: 2A202603949
+- Lớp: K5-Track1
+- Sản phẩm AI: Trợ lý AI tiếp nhận tin nhắn đặt vé xe khách (4 chiều tuyến HN–ĐN, HN–SP), trích xuất 8 trường thông tin chuẩn lịch chạy và soạn câu hỏi bổ sung để tổng đài viên kiểm tra chỗ và chốt vé cho khách.
 
 | Nhiệm vụ | File |
 |---|---|
