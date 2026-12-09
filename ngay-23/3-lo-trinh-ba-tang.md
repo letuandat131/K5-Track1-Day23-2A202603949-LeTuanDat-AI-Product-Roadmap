@@ -8,14 +8,14 @@
 
 | Dòng | Bây giờ (0–3 tháng) | Tiếp theo (3–6 tháng) | Sau này (6–12 tháng) |
 |---|---|---|---|
-| 1. Việc chính | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 2. Giả thuyết | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 3. Chỉ số và ngưỡng | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 4. Mức tự động | <!-- Điền: từ mức nào lên mức nào --> | <!-- Điền --> | <!-- Điền --> |
-| 5. Cổng đánh giá | <!-- Điền: chỉ số, ngưỡng, cỡ mẫu --> | <!-- Điền --> | <!-- Điền --> |
-| 6. Điều kiện cần | <!-- Điền: dữ liệu, hạ tầng, tuân thủ, con người --> | <!-- Điền --> | <!-- Điền --> |
-| 7. Căn cứ kinh tế | <!-- Điền: số từ CS9 và biên theo mức ở bảng C --> | <!-- Điền --> | <!-- Điền --> |
-| 8. Điều kiện dừng | <!-- Điền: NẾU [chỉ số] [không đạt/vượt ngưỡng] VÀO [ngày] THÌ [dừng / đổi hướng / lùi mức] --> | <!-- Điền --> | <!-- Điền --> |
+| 1. Việc chính | Chốt pipeline JSON `v3` + hiệu chỉnh Giám khảo (Việc 1), mở rộng bộ đề `≥ 500` ca ẩn danh (Việc 2), che PII + hồ sơ Luật AI (Việc 3) và dựng hàng duyệt tổng đài + bảng đo (Việc 4). | Thử nghiệm AI tự gửi câu hỏi bổ sung 1–2 lượt cho ca thiếu ngày/giờ và trả lời lịch 4 tuyến cố định, chuyển ca đổi/hủy về tổng đài viên (Việc 6). | Khám phá luồng tự động hỏi và khóa tạm chỗ qua API tồn vé thời gian thực của nhà xe có giám sát ngoại lệ (Việc 7). |
+| 2. Giả thuyết | Ta tin rằng khóa định dạng JSON, kiểm trên `≥ 500` ca hold-out và đưa bản nháp vào hàng duyệt có cờ cảnh báo sẽ đẩy `case_pass` từ 33,3% của v2 vượt ngưỡng hỗ trợ an toàn. | Ta tin rằng cho AI tự xử lý vòng hỏi thêm với bộ lọc cấm khẳng định đặt vé sẽ giảm tỷ lệ người duyệt từ 100% xuống 25% mà không tăng sai sót. | Chỉ đáng nghiên cứu nếu hệ thống kho vé đồng bộ thời gian thực và việc khóa chỗ nhầm được kiểm soát bằng giao dịch hoàn tác. |
+| 3. Chỉ số và ngưỡng | `All-8 Exact Match ≥ 90%`, `case_pass ≥ 85%` trên `≥ 500` ca hold-out; tỷ lệ gửi nguyên bản nháp `≥ 75%`; thời gian duyệt trung vị `≤ 2 phút/ca`; `0` critical trên `≥ 500` tin thật trước ngày 60. | Tỷ lệ bản nháp phải sửa `< 5%` trên `≥ 500` hội thoại song song, phản hồi đầu trung vị `≤ 2 phút`, `0` critical trên `≥ 1.000` lượt (chốt đánh giá vào ngày 90). | Sai lệch tồn kho `= 0%` khi đối soát ảo, `0` critical và tỷ lệ khiếu nại không cao hơn nhóm thủ công trên cùng tuyến, cùng khung giờ. |
+| 4. Mức tự động | Từ **Mức 0** (gợi ý rời rạc, duyệt 100%) lên **Mức 1** (điền sẵn bản nháp JSON kèm gắn cờ vào hàng duyệt, duyệt 100%). | Xem xét tiến lên **Mức 2** (tự động một phần: tự hỏi rõ thông tin thiếu, người xử lý ca chuyển và soát mẫu 10% — tổng duyệt 25%). | Cân nhắc mở **Mức 3** (tự động có giám sát, người giữ 10% ngoại lệ) chỉ khi năng lực Mức 2 đã chứng minh ổn định trong vận hành thật. |
+| 5. Cổng đánh giá | `case_pass ≥ 85%` trên `≥ 500` ca hold-out, `0` lỗi critical trên `≥ 500` hội thoại thật (cận trên < 0,6%), tỷ lệ gửi nguyên bản `≥ 75%`; Trưởng nhóm sản phẩm xác nhận. | Chạy song song đạt `< 5%` ca phải sửa trên `≥ 500` hội thoại, `0` critical trên `≥ 1.000` ca (cận trên < 0,3%); Quản lý vận hành xác nhận trước ngày 150. | Chỉ mở quyền giữ chỗ khi đạt `0` critical trên `≥ 3.000` lượt (cận trên < 0,1%) sau giai đoạn đối soát ảo; Giám đốc nhà xe xác nhận. |
+| 6. Điều kiện cần | Dữ liệu `≥ 500` ca ẩn danh; hạ tầng JSON Schema + công tắc tắt khẩn cấp; tuân thủ che SĐT trong log + nhãn AI Điều 11 Luật AI 134/2025/QH15; tập huấn tổng đài viên. | Hoàn tất hồ sơ phân loại rủi ro Điều 9 Luật AI 134/2025/QH15, bộ lọc từ khóa chặn khẳng định đặt vé và hàng đợi chuyển ca thời gian thực. | API tồn vé thời gian thực có cơ chế khóa/nhả ghế an toàn, nhật ký kiểm toán hành động AI và quy trình xử lý khiếu nại tách riêng. |
+| 7. Căn cứ kinh tế | Chưa có CS9; ước lượng Mức 1 tốn 1.700 đ/lượt (80 đ mô hình + 120 đ hạ tầng + 2 phút duyệt × 45.000 đ/giờ), biên đạt 43% trên giá trị tiết kiệm 3.000 đ/lượt nên chỉ duy trì 60 ngày lấy số thật. | Nếu giảm tỷ lệ duyệt còn 25% ở Mức 2, chi phí hạ còn 575 đ/lượt và biên tăng lên 81% (cần đối chiếu lại bằng số đo thực tế thu ở tháng 2). | Dự kiến Mức 3 giảm chi phí về 350 đ/lượt (biên 88%); chỉ đầu tư tích hợp API nếu sản lượng tin nhắn bù được chi phí kỹ thuật. |
+| 8. Điều kiện dừng | NẾU tỷ lệ gửi nguyên bản nháp dưới 50% HOẶC thời gian duyệt trung vị vượt 2,5 phút/lượt HOẶC xuất hiện ≥ 1 lỗi critical không chặn được trên khách thật VÀO ngày 60 THÌ dừng mở rộng hàng duyệt và thu gọn về hỏi lịch cố định. | NẾU chi phí sau duyệt thực tế vượt 1.000 đ/lượt hoặc tỷ lệ phải sửa vẫn > 10% VÀO ngày 120 THÌ giữ nguyên ở Mức 1, không bật tự động trả lời. | Bỏ hẳn kế hoạch tự động giữ chỗ nếu nhà xe chưa có API tồn chỗ đồng bộ thời gian thực hoặc còn rủi ro khóa nhầm ghế không hoàn tác được. |
 
-- Ngày giao của tầng Bây giờ: <!-- Điền: ví dụ "ngày 60", hoặc ngày cụ thể -->
-- Ngày ra quyết định của tầng Tiếp theo: <!-- Điền: ví dụ "ngày 90", hoặc ngày cụ thể -->
+- Ngày giao của tầng Bây giờ: ngày 60
+- Ngày ra quyết định của tầng Tiếp theo: ngày 90
